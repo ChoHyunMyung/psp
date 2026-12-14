@@ -553,8 +553,8 @@ function score(a){
   var G={D:[],A:[],I:[]};T.forEach(function(x,i){G[x.g].push(tr[i])});
   var gm={};Object.keys(G).forEach(function(k){gm[k]=G[k].reduce(function(p,c){return p+c},0)/G[k].length});
   var ord=['D','A','I'].sort(function(x,y){return gm[y]-gm[x]});
-  var st; if(gm[ord[0]]-gm[ord[2]]<0.3) st='C';
-  else if(gm[ord[0]]-gm[ord[1]]<0.3){ var p=[ord[0],ord[1]]; st=p.indexOf('D')>-1?(p.indexOf('A')>-1?'DA':'DI'):'AI'; }
+  var st; if(gm[ord[0]]-gm[ord[2]]<0.2) st='C';
+  else if(gm[ord[0]]-gm[ord[1]]<0.2){ var p=[ord[0],ord[1]]; st=p.indexOf('D')>-1?(p.indexOf('A')>-1?'DA':'DI'):'AI'; }
   else st=ord[0];
   return {tr:tr,gm:gm,st:st,fake:fake};
 }
@@ -649,7 +649,7 @@ function render(sc,P,a){
   html+='<div class="sec pb"><h2>영업성향 세부 <small>'+st.n+'</small></h2>'
    +'<div class="desc"><h4>이렇게 나온 근거</h4><p>묶음 평균은 '+ord.map(function(g){return GN[g]+' '+f2(sc.gm[g])}).join(', ')+' 순서입니다.</p>'
    +'<p>1위와 2위 차이 '+f2(sc.gm[ord[0]]-sc.gm[ord[1]])+', 1위와 3위 차이 '+f2(sc.gm[ord[0]]-sc.gm[ord[2]])+'.</p>'
-   +'<p>1위와 3위 차이가 0.3 미만이면 결합형, 1위와 2위 차이가 0.3 미만이면 두 묶음을 합친 유형, 그 밖에는 1위 묶음의 유형으로 봅니다.</p></div>'
+   +'<p>1위와 3위 차이가 0.2 미만이면 결합형, 1위와 2위 차이가 0.2 미만이면 두 묶음을 합친 유형, 그 밖에는 1위 묶음의 유형으로 봅니다.</p></div>'
    +'<div class="desc"><h4>영업 스타일 설명</h4><p>'+LONG[sc.st][0]+'</p></div>'
    +'<div class="two"><div class="desc"><h4>강점</h4>'+ul(sd.s)+'</div><div class="desc"><h4>주의할 점</h4>'+ul(sd.w)+'</div></div>'
    +'<div class="two"><div class="desc"><h4>영업에서 잘하는 일</h4><p>'+COACH[sc.st][0]+'</p></div><div class="desc"><h4>영업에서 어려워하는 일</h4><p>'+COACH[sc.st][1]+'</p></div></div>'
